@@ -1,0 +1,39 @@
+spring:
+  application:
+    name: GarbageManager
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: root
+    password:
+    url: jdbc:mysql://127.0.0.1:3306/GarbageManager
+
+server:
+  port: 8081
+
+
+
+
+# Setting With MyBatis
+mybatis-plus:
+  # 正确配置：扫描实体类包（生成别名）
+  type-aliases-package: com.zou.backend.entity
+  # 扫描Mapper XML文件（如果有XML映射文件，建议开启并配置正确路径，注释可删除）
+  mapper-locations: classpath*:/mapper/**/*.xml
+  configuration:
+    #  CamelCase Conversion（下划线转驼峰命名）
+    map-underscore-to-camel-case: true
+    # log（打印SQL日志）
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      # primary key（主键自增）
+      id-type: auto
+      # logic delete field name（逻辑删除字段名）
+      logic-delete-field: deleted
+      # logic delete value（逻辑删除值）
+      logic-delete-value: 1
+      # logic not delete value（逻辑未删除值）
+      logic-not-delete-value: 0
+
+
+
